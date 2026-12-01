@@ -59,7 +59,7 @@ spec:
         3. Click the **Name** hyperlink to open the details of that
         recommendation.
 
-        4. Select at least one system to remediate in the systems table.
+        4. Select at least one **system** to remediate in the systems table.
 
         5. Click **Plan remediation** which opens the **Plan a remediation**
         dialog.
@@ -242,8 +242,7 @@ spec:
         1. Open **_My-Plan-1_** and stay on the **General** tab.
 
         2. In the **Activity** card, find the **Expiration** field. It shows the
-        time remaining before the plan is deleted, for example `Expires in 118
-        days`. Hover over the value to see the exact date, and click the help
+        time remaining before the plan is deleted, for example `6 months remaining`. Hover over the value to see the exact date, and click the help
         icon beside **Expiration** for an explanation of the policy.
 
         3. If you are an Organization Administrator, you can change the
@@ -275,6 +274,6 @@ spec:
 
     Remember that plans you leave idle are deleted automatically. See [Understanding the remediation plan retention policy](https://docs.redhat.com/en/documentation/red_hat_lightspeed/1-latest/administer-understanding_remediation_plan_retention_policy#about-the-remediation-plan-retention-policy) for details.
 
-    For additional information about this service, see the [Red Hat Lightspeed Remediations Guide](https://docs.redhat.com/en/documentation/red_hat_lightspeed/1-latest/html-single/red_hat_lightspeed_remediations_guide/index).
+    For additional information about this service, see [About remediations](https://docs.redhat.com/en/documentation/red_hat_lightspeed/1-latest/get_started-assembly_remediations_overview#about-remediations).
 
     If you need additional assistance, you may also open a [support case](https://access.redhat.com/support).
