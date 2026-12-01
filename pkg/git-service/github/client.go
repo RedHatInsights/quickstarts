@@ -125,6 +125,8 @@ func (c *Client) CreatePullRequest(ctx context.Context, title, body, head, base 
 		Body:  &body,
 		Head:  &head,
 		Base:  &base,
+		// Let upstream maintainers push to the fork branch (e.g. "Update branch").
+		MaintainerCanModify: github.Bool(true),
 	})
 	if err != nil {
 		return "", 0, fmt.Errorf("failed to create PR: %w", err)
