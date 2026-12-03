@@ -1,5 +1,6 @@
-FROM registry.access.redhat.com/ubi9/go-toolset:1.26.3 AS builder
-WORKDIR $GOPATH/src/mypackage/myapp/
+FROM registry.access.redhat.com/hi/go:latest-fips-builder AS builder
+USER 0
+WORKDIR /workspace
 COPY go.mod go.mod
 COPY go.sum go.sum
 COPY Makefile Makefile
@@ -12,19 +13,12 @@ COPY config config
 COPY docs docs
 ENV GO111MODULE=on
 ENV GOTOOLCHAIN=local
-USER root
 RUN make generate
-RUN go get -d -v
-RUN CGO_ENABLED=0 go build -buildvcs=false -o /go/bin/git-service cmd/git-service/main.go
+RUN CGO_ENABLED=1 go build -buildvcs=false -o /workspace/git-service cmd/git-service/main.go
 
-FROM registry.access.redhat.com/ubi9-minimal:latest
+FROM registry.access.redhat.com/hi/go:latest-fips
 
-# Hermetic build: network-isolated RUN cannot use microdnf.
-# Copy git from the builder stage (go-toolset includes git).
-COPY --from=builder /usr/bin/git /usr/bin/git
-COPY --from=builder /usr/libexec/git-core/ /usr/libexec/git-core/
-
-COPY --from=builder /go/bin/git-service /usr/bin
+COPY --from=builder /workspace/git-service /usr/bin/git-service
 
 USER 1001
 

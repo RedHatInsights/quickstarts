@@ -1,5 +1,6 @@
-FROM registry.access.redhat.com/ubi9/go-toolset:1.26.3 AS builder
-WORKDIR $GOPATH/src/mypackage/myapp/
+FROM registry.access.redhat.com/hi/go:latest-fips-builder AS builder
+USER 0
+WORKDIR /workspace
 COPY go.mod go.mod
 COPY go.sum go.sum
 COPY Makefile Makefile
@@ -12,25 +13,22 @@ COPY config config
 COPY docs docs
 ENV GO111MODULE=on
 ENV GOTOOLCHAIN=local
-USER root
 RUN make generate
 RUN make validate-api
-RUN go get -d -v
 RUN make openapi-json
 RUN make validate
 RUN make test
-RUN CGO_ENABLED=0 go build -buildvcs=false -o /go/bin/quickstarts
+RUN CGO_ENABLED=1 go build -buildvcs=false -o /workspace/quickstarts
 
 # Build the migration binary.
-RUN CGO_ENABLED=0 go build -o /go/bin/quickstarts-migrate cmd/migrate/migrate.go
+RUN CGO_ENABLED=1 go build -o /workspace/quickstarts-migrate cmd/migrate/migrate.go
 
- 
-FROM registry.access.redhat.com/ubi9-minimal:latest
+FROM registry.access.redhat.com/hi/go:latest-fips
 
-COPY --from=builder /go/bin/quickstarts /usr/bin
-COPY --from=builder /go/bin/quickstarts-migrate /usr/bin
-COPY --from=builder /src/mypackage/myapp/spec/openapi.json /var/tmp
-COPY --from=builder /src/mypackage/myapp/docs /docs
+COPY --from=builder /workspace/quickstarts /usr/bin/quickstarts
+COPY --from=builder /workspace/quickstarts-migrate /usr/bin/quickstarts-migrate
+COPY --from=builder /workspace/spec/openapi.json /var/tmp/openapi.json
+COPY --from=builder /workspace/docs /docs
 
 ENV QUICKSTARTS_CONTENT_DIR=/docs
 
