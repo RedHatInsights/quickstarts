@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/hi/go:latest-fips-builder AS builder
+FROM registry.access.redhat.com/hi/go:latest-fips-builder@sha256:e7aac04242bff407464f1458ab77edf1ba582f07c6a6505fe7cd34556290da27 AS builder
 USER 0
 WORKDIR /workspace
 COPY go.mod go.mod
@@ -16,7 +16,7 @@ ENV GOTOOLCHAIN=local
 RUN make generate
 RUN CGO_ENABLED=1 go build -buildvcs=false -o /workspace/git-service cmd/git-service/main.go
 
-FROM registry.access.redhat.com/hi/go:latest-fips
+FROM registry.access.redhat.com/hi/go:latest-fips@sha256:7d1a3ba53fcdae6bd780409158a12fac79ff504126b70d8ec920f9635d5df5e1
 
 COPY --from=builder /workspace/git-service /usr/bin/git-service
 
