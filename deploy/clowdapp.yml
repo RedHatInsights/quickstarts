@@ -28,9 +28,7 @@ objects:
         initContainers:
         - name: run-migrations
           command:
-            - bash
-            - -c
-            - quickstarts-migrate
+            - /usr/bin/quickstarts-migrate
           inheritEnv: true
         livenessProbe:
           failureThreshold: 3
