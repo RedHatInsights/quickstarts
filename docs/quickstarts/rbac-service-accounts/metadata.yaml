@@ -8,7 +8,7 @@ tags:
   - kind: content
     value: documentation
   - kind: product-families
-    value: settings 
+    value: settings
   - kind: product-families
     value: iam
   - kind: product-families
