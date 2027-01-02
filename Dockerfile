@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/hi/go:latest-fips-builder@sha256:e7aac04242bff407464f1458ab77edf1ba582f07c6a6505fe7cd34556290da27 AS builder
+FROM registry.access.redhat.com/hi/go:latest-fips-builder@sha256:7b3cbc98f4c75f1c55f63e947fbbf43cb42ec9fae1db40d7adc2119c7a89195c AS builder
 USER 0
 WORKDIR /workspace
 COPY go.mod go.mod
@@ -23,7 +23,7 @@ RUN CGO_ENABLED=1 go build -buildvcs=false -o /workspace/quickstarts
 # Build the migration binary.
 RUN CGO_ENABLED=1 go build -o /workspace/quickstarts-migrate cmd/migrate/migrate.go
 
-FROM registry.access.redhat.com/hi/go:latest-fips@sha256:7d1a3ba53fcdae6bd780409158a12fac79ff504126b70d8ec920f9635d5df5e1
+FROM registry.access.redhat.com/hi/go:latest-fips@sha256:63fce3167608bd89f010d081244e98560794c531ba1bd26967d2d6f9af6e5bbf
 
 COPY --from=builder /workspace/quickstarts /usr/bin/quickstarts
 COPY --from=builder /workspace/quickstarts-migrate /usr/bin/quickstarts-migrate
